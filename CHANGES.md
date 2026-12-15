@@ -3,6 +3,7 @@
 ## December 15, 2026: state figures update from the shared file
 
 - State exemptions, brackets, inheritance rates and income tax rates now come from `states.json` in the `figures` repo when it has something newer. No figure changed.
+- Trust brackets and charity limits come from `trust-and-giving.json` there in the same way.
 - "Checked" beside a state's figures shows the latest check, including the monthly one.
 
 ## December 15, 2026: rebuilt

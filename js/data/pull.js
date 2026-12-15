@@ -2,11 +2,11 @@
    before it's used, and the last good copy is kept for next time. */
 import { FEDERAL, GIVING, RATE_MONTHS } from './federal.js'; import { STATES } from './states.js'; import { checkedOn } from '../format.js';
 const FIGS = 'https://devanaire02.github.io/figures/', RAW = 'https://raw.githubusercontent.com/devanaire02/figures/main/';
-const FILES = [ /* the last one isn't published yet */
+const FILES = [
   { on: true, use: mergeYears, urls: [FIGS + 'figures.json', RAW + 'figures.json'] },
   { on: true, use: mergeRates, urls: ['https://devanaire02.github.io/estate-tax-strategies/data/rates.json'] },
   { on: true, use: mergeStates, urls: [FIGS + 'states.json', RAW + 'states.json'] },
-  { on: false, use: mergeGiving, urls: [FIGS + 'trust-and-giving.json', RAW + 'trust-and-giving.json'] }];
+  { on: true, use: mergeGiving, urls: [FIGS + 'trust-and-giving.json', RAW + 'trust-and-giving.json'] }];
 const KEEP = 'aai_estate_connected_v1', num = (v, lo, hi) => typeof v === 'number' && isFinite(v) && v >= lo && v <= hi, year = k => /^20\d\d$/.test(k), day = v => /^\d{4}-\d{2}-\d{2}$/.test(v || ''), words = v => typeof v === 'string' && v.length < 400 && !/[<>]/.test(v);
 const rows = t => Array.isArray(t) && t.length > 1 && t.length < 40 && t.every((r, i) => Array.isArray(r) && r.length === 3 && r.every(v => num(v, 0, 1e10)) && r[2] <= 40 && (!i || r[0] > t[i - 1][0]));
 export function mergeYears(f) { let hit = false; for (const [k, y] of Object.entries(f?.years || {})) { if (!year(k) || !y || !num(y.fedExemption, 1e6, 1e8) || !num(y.gstExemption, 1e6, 1e8) || !num(y.annualExclusion, 1e4, 1e5) || !words(y.source) || !day(y.lastVerified)) continue;
