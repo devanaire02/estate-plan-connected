@@ -1,0 +1,57 @@
+# Estate Plan, Connected
+
+What a family wants from its estate plan, what gets built, and how each piece changes the estate tax, the income tax, the cost basis and the portfolio. It covers every state and Washington, D.C. Part of A.A.I. Research Intelligence.
+
+## Open it
+
+**Live page:** https://devanaire02.github.io/estate-plan-connected/
+
+To use it with the network off, run `npm run build`. It joins everything into one file, `Estate Plan Connected.html`, that opens with a double-click.
+
+## Keys
+
+| Key | What it does |
+|---|---|
+| → or Space or Page Down | Next step, then next screen |
+| ← or Page Up | Back |
+| F | Show everything on this screen |
+| P | Start or stop presenting |
+| N | Show the line to say (while presenting) |
+| D | Open the detail (while presenting) |
+| Esc | Close what's open |
+
+## Links that open a certain screen
+
+- `#states/NY` opens New York
+- `#move/IL-FL-AZ` compares Illinois with Florida and Arizona
+- `#move/stay` is Stay or move, and `#move/trail` is what else moves with you
+- `#built/rooms`, `#taxes/rules`, `#give/charity`, `#roles/portfolio`
+- `#present` starts the presentation, and `#present/death` starts it at that screen
+- Add `?w=one&e=12&s=NY&y=2027` for one person, $12 million, New York, 2027 rules
+
+## Where the figures come from
+
+| Figures | Built-in copy | Newer copy |
+|---|---|---|
+| Federal exemption, yearly gift exclusion, Illinois exemption | `js/data/federal.js`, `js/data/states.js` | `figures.json` in the `figures` repo |
+| IRS hurdle and loan rates | `js/data/federal.js` | `rates.json` from Estate Tax Strategies |
+| State estate, inheritance and income tax | `js/data/states.js` | `data/states.json`, not published yet |
+| Trust brackets and charity limits | `js/data/federal.js` | `data/trust-and-giving.json`, not published yet |
+| Costs of moving | `js/data/moving.js` | None. Check these once a year |
+
+Every figure has a source and the date it was checked. A newer file is used only if its numbers fall in a sensible range. If it can't be reached, the page uses the last good copy, then the built-in one.
+
+To add a year, add it to the data. The year buttons appear on their own. If a state hasn't published that year, the page says so and uses its latest figure.
+
+## Assumptions
+
+They are in `ASSUME` and `INFLATION` in `js/data/federal.js`: 6% growth, 12 years between deaths, 4% spending, low-basis stock at 35% of value, and a federal exemption that rises 2.5% a year. Moving assumes 1% of home value for upkeep, 2% of the price for closing costs, and 2% of the estate as taxable investment income.
+
+## Change it, then check it
+
+1. Edit the files in `js/` or `css/`. Don't edit `Estate Plan Connected.html`; it's built from them.
+2. `npm run build`
+3. `npm test` checks the tax math, then the wording. Words to keep off the page go in `tests/names.local.txt`, one to a line.
+4. `node tools/make-data.mjs` writes the two files in `data/` again after a figure changes.
+
+`js/tax/` holds all the math and never touches the page. `js/views/` has one file per screen.

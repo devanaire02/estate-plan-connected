@@ -1,0 +1,8 @@
+/* Words that can't appear, and yearly figures that can't be typed into the text. Run: node tests/wording.test.mjs */
+import { readFileSync, readdirSync, statSync, existsSync } from 'fs'; import { join } from 'path';
+const text = f => readFileSync(join(root, f), 'utf8'), root = new URL('..', import.meta.url).pathname.replace(/%20/g, ' '), walk = d => readdirSync(join(root, d)).flatMap(f => statSync(join(root, d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]);
+const files = ['index.html', ...walk('js')], names = existsSync(join(root, 'tests/names.local.txt')) ? text('tests/names.local.txt').split('\n').map(w => w.trim()).filter(Boolean).map(w => [new RegExp(`\\b${w}\\b`, 'i'), 'name on the private list']) : [],
+  never = [...names, [/this browser|your (fmp|api) key|\brelay\b|localhost/i, 'builder talk'], [/\b(you|your family|they) (need|needs|don.t need|doesn.t need)\b/i, 'need framing'], [/hire (an?|your) |should (hire|work with)\b|adds? value/i, 'selling'], [/\blorem\b|\bTODO\b|\bTBD\b/, 'unfinished']];
+const yearly = /\$?(15,000,000|15\.48 ?million|15,480,000|\$15 million|7,350,000|7\.35 million|\$19,000|\$111,000|\$55,000|\$16,000)/;
+let bad = 0; for (const f of files) { const t = text(f); t.split('\n').forEach((l, i) => { for (const [re, why] of never) { const m = l.match(re); if (m) { bad++; console.log('FAIL', `${f}:${i + 1}`, why, '"' + m[0] + '"'); } } if (!/js\/data\//.test(f)) { const m = l.match(yearly); if (m) { bad++; console.log('FAIL', `${f}:${i + 1}`, 'yearly figure typed in', '"' + m[0] + '" …' + l.slice(Math.max(0, m.index - 50), m.index + 40)); } } }); }
+console.log(bad ? `${bad} to fix` : `${files.length} files clean`); process.exit(bad ? 1 : 0);

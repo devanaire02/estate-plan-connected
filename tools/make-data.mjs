@@ -1,0 +1,7 @@
+/* Writes the two files meant for the figures repo, from the copies built into the page. Run: node tools/make-data.mjs */
+import { writeFileSync, mkdirSync } from 'fs'; import { STATES } from '../js/data/states.js'; import { GIVING } from '../js/data/federal.js';
+const root = new URL('..', import.meta.url), put = (f, o) => writeFileSync(new URL('data/' + f, root), JSON.stringify(o, null, 1) + '\n'); mkdirSync(new URL('data/', root), { recursive: true });
+const who = { NY: 'monthly', CT: 'monthly', WA: 'read monthly, confirmed in the quarterly review', DC: 'read monthly, confirmed in the quarterly review' };
+put('states.json', { about: 'State estate, inheritance and income tax figures for Estate Plan, Connected', states: Object.fromEntries(Object.entries(STATES).map(([c, s]) => [c, { name: s.name, tax: s.tax, ...(s.tax.length ? { updated: who[c] || 'quarterly review' } : {}),
+  ...(s.estate ? { estate: { method: s.estate.method, byYear: s.estate.byYear, ...(s.estate.creditByYear ? { creditByYear: s.estate.creditByYear } : {}), table: s.estate.table, indexed: !!s.estate.indexed, lawChanged: s.estate.lawChanged, source: s.estate.source } } : {}), ...(s.inherit ? { inherit: s.inherit, inheritSource: s.inheritSource } : {}), ...(s.income ? { income: s.income } : {}), checked: s.checked }])) });
+put('trust-and-giving.json', { about: 'Trust income tax brackets and charitable limits, by year', years: GIVING });
