@@ -1,5 +1,10 @@
 # What changed
 
+## December 15, 2026: state figures update from the shared file
+
+- State exemptions, brackets, inheritance rates and income tax rates now come from `states.json` in the `figures` repo when it has something newer. No figure changed.
+- "Checked" beside a state's figures shows the latest check, including the monthly one.
+
 ## December 15, 2026: rebuilt
 
 The original `Estate-Plan-Connected.html` is untouched. Unless a line says otherwise, examples are a married couple in Illinois with $30M, 2026 rules, 6% growth, 12 years between deaths and 4% spending.

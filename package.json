@@ -3,6 +3,6 @@
   "private": true,
   "scripts": {
     "build": "node tools/build.mjs",
-    "test": "node tests/tax.test.mjs && node tests/wording.test.mjs"
+    "test": "node tests/tax.test.mjs && node tests/pull.test.mjs && node tests/wording.test.mjs"
   }
 }

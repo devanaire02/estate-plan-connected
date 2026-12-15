@@ -35,11 +35,13 @@ To use it with the network off, run `npm run build`. It joins everything into on
 |---|---|---|
 | Federal exemption, yearly gift exclusion, Illinois exemption | `js/data/federal.js`, `js/data/states.js` | `figures.json` in the `figures` repo |
 | IRS hurdle and loan rates | `js/data/federal.js` | `rates.json` from Estate Tax Strategies |
-| State estate, inheritance and income tax | `js/data/states.js` | `data/states.json`, not published yet |
+| State estate, inheritance and income tax | `js/data/states.js` | `states.json` in the `figures` repo |
 | Trust brackets and charity limits | `js/data/federal.js` | `data/trust-and-giving.json`, not published yet |
 | Costs of moving | `js/data/moving.js` | None. Check these once a year |
 
 Every figure has a source and the date it was checked. A newer file is used only if its numbers fall in a sensible range. If it can't be reached, the page uses the last good copy, then the built-in one.
+
+The `figures` repo checks New York, Connecticut, Washington and D.C. each month and opens a review of the other states each quarter; its README says how. A state's entry there is used whole or not at all. A state that changes how it figures its tax, or adds or drops one, also needs a change here.
 
 To add a year, add it to the data. The year buttons appear on their own. If a state hasn't published that year, the page says so and uses its latest figure.
 
@@ -51,7 +53,8 @@ They are in `ASSUME` and `INFLATION` in `js/data/federal.js`: 6% growth, 12 year
 
 1. Edit the files in `js/` or `css/`. Don't edit `Estate Plan Connected.html`; it's built from them.
 2. `npm run build`
-3. `npm test` checks the tax math, then the wording. Words to keep off the page go in `tests/names.local.txt`, one to a line.
-4. `node tools/make-data.mjs` writes the two files in `data/` again after a figure changes.
+3. `npm test` checks the tax math, what a pulled state file may change, then the wording. Words to keep off the page go in `tests/names.local.txt`, one to a line.
+
+`data/` holds the first copies of the two shared files. `states.json` is now kept in the `figures` repo, so change it there.
 
 `js/tax/` holds all the math and never touches the page. `js/views/` has one file per screen.

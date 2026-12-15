@@ -7,3 +7,5 @@ export const monthYear = d => new Date(d + 'T12:00:00').toLocaleDateString('en-U
 export const longDate = d => new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 export const pct = v => trim(Number(v).toFixed(2)) + '%';
 export const list = a => a.length < 3 ? a.join(' and ') : a.slice(0, -1).join(', ') + ' and ' + a.at(-1);
+/* when a state's figures were last checked: the whole entry, or its exemption by the monthly check, whichever is later */
+export const checkedOn = s => [s.checked, s.estate?.checked].filter(Boolean).sort().at(-1);
