@@ -1,6 +1,6 @@
 import { STATES } from './data/states.js'; import { GOALS } from './content/goals.js'; import { PIECES } from './content/pieces.js'; import { hasEstate, hasInherit } from './tax/state.js'; import { planGifts } from './tax/couple.js';
 export const S = { who: 'couple', estate: 30e6, state: 'IL', goals: new Set(['spouse', 'state']), tab: 'cover', view: 'connect', focus: null, piece: null, step: 0, fund: null, dest: 'FL', compare: ['FL', 'WI', 'AZ'], heirs: 'children', present: false, scr: 0, beat: 0, notes: false,
-  mv: 'map', leg: 0, gifts: null, bypass: true, kept: 0, home: null, paid: null, next: null, keepHome: false,
+  mv: 'map', leg: 0, gifts: null, bypass: true, kept: 0, home: null, paid: null, next: null, keepHome: false, span: 20, own: {}, /* span: years in the new place; own: costs someone typed */
   chart: 'bill', rule: 'table', giveTo: 'family', amount: 5e6, basis: 1, way: 'slat', charity: 2e6, hrate: .37, who3: 'team', job: null };
 export const name = c => STATES[c].name;
 export const taxed = () => STATES[S.state].tax.length > 0;

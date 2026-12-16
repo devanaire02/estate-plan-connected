@@ -25,6 +25,7 @@ To use it with the network off, run `npm run build`. It joins everything into on
 - `#states/NY` opens New York
 - `#move/IL-FL-AZ` compares Illinois with Florida and Arizona
 - `#move/stay` is Stay or move, and `#move/trail` is what else moves with you
+- The years total on `#move/trail` adds the one-time costs to the yearly ones over 1 to 40 years (20 to start), in today's dollars with nothing rising. Its worksheet is `js/views/costs.js`: averages stand in until someone types a number, blank lines aren't counted, and nothing typed is saved or put in the link. Closing, upkeep, insurance and property tax are remembered for each state they were typed for
 - `#built/rooms`, `#taxes/rules`, `#give/charity`, `#roles/portfolio`
 - `#present` starts the presentation, and `#present/death` starts it at that screen
 - Add `?w=one&e=12&s=NY&y=2027` for one person, $12 million, New York, 2027 rules
@@ -58,3 +59,7 @@ They are in `ASSUME` and `INFLATION` in `js/data/federal.js`: 6% growth, 12 year
 `data/` holds the first copies of the two shared files. Both are now kept in the `figures` repo, so change them there.
 
 `js/tax/` holds all the math and never touches the page. `js/views/` has one file per screen.
+
+## Colors
+
+Gold is yours. Ivory is the state's tax, and what a tax can reach. Blue is the federal tax, everywhere the two appear together (`TONE` in `js/silk.js`, `.fed` and `--irs` in `css/site.css`). Grey steps back. Text people read is white (`--soft`), labels and fine print are ivory (`--mute`), and a choice that isn't selected is a shade darker (`--idle`).

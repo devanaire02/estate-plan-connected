@@ -7,8 +7,8 @@ export const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 export const mix = (a, b, t) => a + (b - a) * t;
 export const ez = t => t * t * t * (t * (t * 6 - 15) + 10);
 export const rnd = i => { const x = Math.sin(i * 127.1 + 3.7) * 43758.5; return x - Math.floor(x); };
-/* deep, middle and highlight for gold, then for ivory; overall weight; the grey for lines that step back */
-const INK = [[.46, .31, .13], [.87, .66, .34], [1, .87, .58], [.66, .63, .56], [.95, .92, .84], [1, 1, .97], .9, [.50, .48, .45]];
+/* deep, middle and highlight for gold, then for ivory; overall weight; the grey for lines that step back; then deep, middle and highlight for blue */
+const INK = [[.46, .31, .13], [.87, .66, .34], [1, .87, .58], [.66, .63, .56], [.95, .92, .84], [1, 1, .97], .9, [.50, .48, .45], [.20, .36, .66], [.42, .65, .98], [.84, .92, 1]];
 /* Each line has M points: x, y, reach (how far it swings there) and turn (where it is in its turn). Lines with depth turn in space, so the near half is larger and brighter.
    Two kinds of change only. "draw": the old lines fade, then the new ones draw themselves from start to end. "move": the same lines go straight to their new place. */
 const TILT = .26, NEAR = .16, SWELL = .08, CLOCK = 628.3185; /* the clock wraps here; every spin is a multiple of .01 and every light a whole number of passes, so nothing jumps */
@@ -26,12 +26,12 @@ void main(){ id=gl_InstanceID; int s=gl_VertexID>>1; float side=float((gl_Vertex
   float r=clamp(uR*1.4-e.w*.4,0.,1.); vR=r*r*(3.-2.*r)*1.03;
   vec2 q=(p-vec2(0.,uScroll))*uDpr+n*vS; gl_Position=c.y<=0.?vec4(2.,2.,0.,1.):vec4(q.x/uRes.x*2.-1.,1.-q.y/uRes.y*2.,0.,1.); }`;
 const FS = `#version 300 es
-precision highp float; in float vS,vT,vTone,vAl,vHalf,vHead,vZ,vR,vD; in vec2 vN; uniform vec3 uC[6]; uniform vec3 uN; uniform vec2 uL; uniform float uKey,uFlow,uPass,uFade; out vec4 o;
+precision highp float; in float vS,vT,vTone,vAl,vHalf,vHead,vZ,vR,vD; in vec2 vN; uniform vec3 uC[6]; uniform vec3 uN; uniform vec3 uF[3]; uniform vec2 uL; uniform float uKey,uFlow,uPass,uFade; out vec4 o;
 void main(){ if(vD>0.){ if(uPass==0.?vZ>=0.:vZ<0.) discard; } else if(uPass==0.) discard;
   float a=clamp(vHalf-abs(vS)+.5,0.,1.)*min(1.,vHalf*2.)*(1.-smoothstep(vR-.03,vR,vT))*uFade;
   float s=abs(dot(normalize(vN),uL)), sp=pow(s,9.);
-  vec3 g=mix(mix(uC[0],uC[1],.25+.75*s),uC[2],sp*.55), c=mix(mix(uC[3],uC[4],.45+.55*s),uC[5],sp*.35), k=mix(mix(g,c,clamp(vTone,0.,1.)),uN,clamp(vTone-1.,0.,1.));
-  float d=vHead-vT, q=(d>0.?exp(-d*15.):exp(d*140.))*step(-1.,vHead)*uFlow; k=mix(k,mix(uC[2],uC[5],clamp(vTone,0.,1.)),q*.95);
+  vec3 g=mix(mix(uC[0],uC[1],.25+.75*s),uC[2],sp*.55), c=mix(mix(uC[3],uC[4],.45+.55*s),uC[5],sp*.35), f=mix(mix(uF[0],uF[1],.45+.55*s),uF[2],sp*.3), k=mix(mix(mix(g,c,clamp(vTone,0.,1.)),uN,clamp(vTone-1.,0.,1.)),f,clamp(vTone-2.,0.,1.));
+  float d=vHead-vT, q=(d>0.?exp(-d*15.):exp(d*140.))*step(-1.,vHead)*uFlow; k=mix(k,mix(mix(uC[2],uC[5],clamp(vTone,0.,1.)),uF[2],clamp(vTone-2.,0.,1.)),q*.95);
   float al=a*clamp(vAl*mix(1.,mix(.5,1.15,smoothstep(-.7,.6,vZ)),vD)*(1.+q*2.6),0.,1.); o=vec4(k*al,al*uKey); }`;
 const K = 12; let cv, gl, pr, U = {}, tex = {}, dpr = 1, mode = 'webgl', ctx;
 const A = { p: new Float32Array(N * M * 4), d: new Float32Array(N * K) }, B = { p: new Float32Array(N * M * 4), d: new Float32Array(N * K) };
@@ -41,7 +41,7 @@ function boot() {
   if (!gl) { mode = 'basic'; ctx = cv.getContext('2d'); return; }
   const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(x)); return x; };
   pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(pr)); gl.useProgram(pr); gl.bindVertexArray(gl.createVertexArray());
-  for (const n of ['uA', 'uB', 'uDA', 'uDB', 'uRes', 'uMix', 'uR', 'uFade', 'uTime', 'uDpr', 'uScroll', 'uPass', 'uC', 'uN', 'uL', 'uKey', 'uFlow']) U[n] = gl.getUniformLocation(pr, n);
+  for (const n of ['uA', 'uB', 'uDA', 'uDB', 'uRes', 'uMix', 'uR', 'uFade', 'uTime', 'uDpr', 'uScroll', 'uPass', 'uC', 'uN', 'uF', 'uL', 'uKey', 'uFlow']) U[n] = gl.getUniformLocation(pr, n);
   ['uA', 'uB', 'uDA', 'uDB'].forEach((n, i) => { const t = tex[n] = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); gl.uniform1i(U[n], i); });
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   cv.addEventListener('webglcontextlost', e => { e.preventDefault(); mode = 'lost'; }); cv.addEventListener('webglcontextrestored', () => location.reload());
@@ -66,14 +66,14 @@ function frame(now) { requestAnimationFrame(frame); if (document.hidden) { last 
 let held = 0, seen = 0; /* the drift keeps its own clock, so it pauses and resumes without a jump */
 function draw(now) { const C = INK, o = pose(now); if (alive && !calm) held = (held + Math.min(.1, Math.max(0, (now - seen) / 1000))) % CLOCK; seen = now;
   if (mode === 'basic') return basic(C, o); if (mode !== 'webgl') return; gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-  gl.uniform2f(U.uRes, cv.width, cv.height); gl.uniform1f(U.uMix, o.mix); gl.uniform1f(U.uR, o.R); gl.uniform1f(U.uFade, o.f); gl.uniform1f(U.uTime, held); gl.uniform1f(U.uDpr, dpr); gl.uniform1f(U.uScroll, scroll); gl.uniform3fv(U.uC, C.slice(0, 6).flat()); gl.uniform3fv(U.uN, C[7]); const l = Math.hypot(...L); gl.uniform2f(U.uL, L[0] / l, L[1] / l); gl.uniform1f(U.uKey, C[6]); gl.uniform1f(U.uFlow, calm ? 0 : 1);
+  gl.uniform2f(U.uRes, cv.width, cv.height); gl.uniform1f(U.uMix, o.mix); gl.uniform1f(U.uR, o.R); gl.uniform1f(U.uFade, o.f); gl.uniform1f(U.uTime, held); gl.uniform1f(U.uDpr, dpr); gl.uniform1f(U.uScroll, scroll); gl.uniform3fv(U.uC, C.slice(0, 6).flat()); gl.uniform3fv(U.uN, C[7]); gl.uniform3fv(U.uF, C.slice(8, 11).flat()); const l = Math.hypot(...L); gl.uniform2f(U.uL, L[0] / l, L[1] / l); gl.uniform1f(U.uKey, C[6]); gl.uniform1f(U.uFlow, calm ? 0 : 1);
   /* what passes behind first, then the front */
   for (const k of [0, 1]) { gl.uniform1f(U.uPass, k); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, M * 2, N); } }
 /* plain drawing, for a computer that blocks the graphics chip */
 function basic(C, o) { const css = a => `rgb(${a.map(v => Math.round(v * 255)).join()})`, at = (a, b, k) => mix(a[k], b[k], o.mix); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, innerWidth, innerHeight); const oy = -scroll;
   for (const k of [0, 1]) {
     for (let i = 0; i < N; i++) { const a = i * K, al = at(A.d, B.d, a + 1), deep = at(A.d, B.d, a + 6) > 0; if (al <= 0 || (!deep && !k)) continue; const spin = held * at(A.d, B.d, a + 3), w = at(A.d, B.d, a + 2), dp = at(A.d, B.d, a + 6), sw = at(A.d, B.d, a + 8), co = at(A.d, B.d, a + 9), tw = at(A.d, B.d, a + 10) + held * at(A.d, B.d, a + 11); let r = clamp(o.R * 1.4 - at(A.d, B.d, a + 7) * .4); r = r * r * (3 - 2 * r);
-      ctx.strokeStyle = css([C[1], C[4], C[7]][Math.round(at(A.d, B.d, a))]); ctx.globalAlpha = clamp(al * .8 * o.f * (deep && !k ? .6 : 1)); ctx.lineWidth = deep && !k ? w * .75 : w; ctx.beginPath(); let pen = false, px = 0, py = 0;
+      ctx.strokeStyle = css([C[1], C[4], C[7], C[9]][Math.round(at(A.d, B.d, a))]); ctx.globalAlpha = clamp(al * .8 * o.f * (deep && !k ? .6 : 1)); ctx.lineWidth = deep && !k ? w * .75 : w; ctx.beginPath(); let pen = false, px = 0, py = 0;
       for (let j = 0, e = Math.round(r * (M - 1)); j <= e && e; j += deep ? 1 : 3) { const q = (i * M + j) * 4, t = j / (M - 1), turn = at(A.p, B.p, q + 3) + spin, b = tw + co * t, Z = Math.cos(turn) + sw * Math.cos(b), z = Z / (1 + Math.abs(sw)), g = co ? dp : 0, R = at(A.p, B.p, q + 2) * (1 + g * SWELL * Math.sin(t * 7 - held * .25)), x = at(A.p, B.p, q) + R * Z * TILT * g, y = at(A.p, B.p, q + 1) + R * (Math.sin(turn) + sw * Math.sin(b)) / (1 - NEAR * z * g) + oy; if (deep && (k ? z < 0 : z >= 0)) pen = false; else { if (!pen) ctx.moveTo(j ? px : x, j ? py : y); ctx.lineTo(x, y); pen = true; } px = x; py = y; } ctx.stroke(); } } ctx.globalAlpha = 1; }
 export const pass = v => Math.round(v * CLOCK) / CLOCK; /* a whole number of passes each time the clock wraps */
 export const resize = () => size();

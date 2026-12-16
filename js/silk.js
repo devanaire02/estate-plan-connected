@@ -1,6 +1,6 @@
-/* Weaving the 304 lines into bands, columns and fans. One rule holds on every screen: gold is yours, white is what a tax can reach. */
+/* Weaving the 304 lines into bands, columns and fans. One rule holds on every screen: gold is yours, white is what a tax can reach or the state takes, blue is what the IRS takes. */
 import { N, M, mix, ez, clamp, rnd, pass } from './lines.js';
-export const TONE = { mine: 0, state: 1, fed: 1.55, quiet: 2 };
+export const TONE = { mine: 0, state: 1, quiet: 2, fed: 3 };
 export const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize);
 /* where something sits on the page, before any scrolling */
 export const place = (e, page) => { const r = e.getBoundingClientRect(), d = page.scrollTop; return { x: r.left, r: r.right, y: r.top + d, b: r.bottom + d, w: r.width, h: r.height, cx: r.left + r.width / 2, cy: r.top + d + r.height / 2 }; };

@@ -21,6 +21,10 @@ near('IL federal fill', C.twoDeaths(h, 'federal').total, 5360e3, 1e3); near('PA 
 { const m = movingCosts(h, 'FL', { home: 2e6, paid: 9e5, next: 2e6, keep: false }), sell = 2e6 * .0546, gain = (2e6 - 9e5 - sell - 5e5) * .2875, close = 2e6 * .02;
   near('paid once', m.upfront, sell + gain + close, 2); near('insurance', m.yearly.insurance, 25695 - 6602, 2); near('property tax', m.yearly.property, 2e6 * (.0078 - .0177), 2); near('tax on investments', m.yearly.income, -3e7 * .02 * .0495, 2); near('each year', m.perYear, 25695 - 6602 - 19800 - 29700, 4);
   near('moving saves', C.nothing(h).total - C.moved(h, 'FL', 0).total, 3678276, 3); near('Illinois home kept', C.moved(h, 'FL', 2e6).total, 245e3, 1e3); }
+// the same move with the Illinois home kept, over 20 years, then with numbers someone typed
+{ const q = { home: 2e6, paid: 9e5, next: 2e6, keep: true, years: 20 }, m = movingCosts(h, 'FL', q), run = 2e4 + 25695 + 15600, o = movingCosts(h, 'FL', { ...q, own: { movers: 6e4, insurance: 4e4, visits: 15e3, care: 2e5 } }), z = movingCosts(h, 'FL', { ...q, keep: false, years: 0 });
+  near('kept, up front', m.upfront, 4e4, 1); near('kept, costs over 20 years', m.spent, 4e4 + run * 20, 2); near('kept, tax on investments over 20 years', m.taxes, -594e3, 2); near('kept, in all', m.total, m.upfront + m.perYear * 20, 1);
+  near('typed, up front', o.upfront, 1e5, 1); near('typed, each year', o.perYear, 2e4 + 4e4 + 15600 + 15e3 - 29700, 1); near('typed, in all', o.spent, 1e5 + (2e4 + 4e4 + 15600 + 15e3) * 20 + 2e5, 2); near('typed costs leave the estate tax alone', o.saved, m.saved, 0); near('no years, only the move', z.total, z.upfront, 0); }
 // ways to give $5M, and charity
 near('sale to a trust', way(h, 'sale').avoided, 261e3, 1e3); near('annuity trust at the hurdle', way(h, 'grat').avoided, 0); near('partnership', way(h, 'flp').avoided, 3457e3, 1e3); near('spousal trust', way(h, 'slat').avoided, 2857e3, 1e3); near('spousal trust, low basis', way(h, 'slat', { basis: ASSUME.basis }).net, 468e3, 1e3);
 near('trust gain short', trustGain('IL', 1e5, false), 44573, 3); near('trust gain long', trustGain('IL', 1e5, true), 28335, 3);
