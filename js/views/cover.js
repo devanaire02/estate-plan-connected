@@ -2,7 +2,6 @@
 import { FIG } from '../data/federal.js'; import { N, M, mix, ez, clamp, rnd, pass } from '../lines.js';
 let el;
 export default {
-  full: true,
   render(page) { el = page; page.innerHTML = `<h1>Your estate plan,<br><i>and everything it touches.</i></h1><p class="sub">Every goal sets off a chain. Today is about the whole chain, not only the documents.</p><p class="foot">Educational illustration · Not tax or investment advice · ${FIG.year}</p>`; },
   lines() {
     const b = el.getBoundingClientRect(), T = b.top, W = innerWidth, H = b.height, q = s => { const r = el.querySelector(s).getBoundingClientRect(), d = el.scrollTop - T; return { r: r.right, b: r.bottom + d }; }, sub = q('.sub'), head = q('h1'), low = Math.min(q('.foot').b, H) - 46;
