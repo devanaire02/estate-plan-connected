@@ -11,5 +11,5 @@ function load(f) {
   out.push(`/* ${f.slice(root.length + 1)} */\nconst ${id}=(()=>{const $x={};${head}\n${s}\n${[...names].map(v => `$x.${v}=${v};`).join('')}return $x})();`); return id;
 }
 load(join(root, 'js/app.js'));
-const page = rd(join(root, 'index.html'), 'utf8').replace('<link rel="stylesheet" href="css/site.css">', () => `<style>\n${rd(join(root, 'css/site.css'), 'utf8')}</style>`).replace('<script type="module" src="js/app.js"></script>', () => `<script>\n${out.join('\n').replace(/<\/script/g, '<\\/script')}\n</script>`);
-const to = join(root, 'Estate Plan Connected.html'); writeFileSync(to, page); console.log(to, Math.round(page.length / 1024) + ' KB');
+const page = rd(join(root, 'index.html'), 'utf8').replace('<link rel="stylesheet" href="css/fonts.css">', () => `<style>\n${rd(join(root, 'css/fonts.css'), 'utf8')}</style>`).replace('<link rel="stylesheet" href="css/site.css">', () => `<style>\n${rd(join(root, 'css/site.css'), 'utf8')}</style>`).replace('<script type="module" src="js/app.js"></script>', () => `<script>\n${out.join('\n').replace(/<\/script/g, '<\\/script')}\n</script>`);
+const to = join(root, 'Estate Plan Connected v2.html'); writeFileSync(to, page); console.log(to, Math.round(page.length / 1024) + ' KB');

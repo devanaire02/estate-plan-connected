@@ -1,5 +1,5 @@
 import { STATES } from './data/states.js'; import { GOALS } from './content/goals.js'; import { PIECES } from './content/pieces.js'; import { hasEstate, hasInherit } from './tax/state.js'; import { planGifts } from './tax/couple.js';
-export const S = { who: 'couple', estate: 30e6, state: 'IL', goals: new Set(['spouse', 'state']), tab: 'want', view: 'connect', focus: null, piece: null, step: 0, fund: null, dest: 'FL', compare: ['FL', 'WI', 'AZ'], heirs: 'children', present: false,
+export const S = { who: 'couple', estate: 30e6, state: 'IL', goals: new Set(['spouse', 'state']), tab: 'cover', view: 'connect', focus: null, piece: null, step: 0, fund: null, dest: 'FL', compare: ['FL', 'WI', 'AZ'], heirs: 'children', present: false,
   mv: 'map', leg: 0, gifts: null, bypass: true, kept: 0, home: null, paid: null, next: null, keepHome: false,
   chart: 'bill', rule: 'table', giveTo: 'family', amount: 5e6, basis: 1, way: 'slat', charity: 2e6, hrate: .37, who3: 'team', job: null };
 export const name = c => STATES[c].name;
@@ -19,3 +19,5 @@ export function pieces() {
   return PIECES.filter(p => (!p.need || (STATES[S.state].estate || {})[p.need]) && !(S.who !== 'couple' && (p.couple || ['ab', 'qtip', 'port'].includes(p.id))))
     .map(p => ({ p, hits: ((only && p.inheritGoals) || p.goals).filter(g => on.has(g)) })).filter(x => x.hits.length);
 }
+/* the screens finished in the new look; links to the others stay hidden until they are */
+export const READY = new Set(['cover', 'built']);

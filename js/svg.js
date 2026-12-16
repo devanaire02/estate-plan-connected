@@ -4,4 +4,5 @@ export const DEFS = `<defs>${hatch('hGreen', '#cfe5d5', C.green)}${hatch('hGold'
 export const t = (x, y, s, o = {}) => `<text x="${x}" y="${y}" font-size="${o.z || 18}" font-weight="${o.w || 400}" fill="${o.c || C.ink}" text-anchor="${o.a || 'start'}"${o.s ? ' class="s"' : ''}>${s}</text>`;
 export const r = (x, y, w, h, f, o = {}) => `<rect x="${x}" y="${y}" width="${Math.max(0, w)}" height="${Math.max(0, h)}" fill="${f}"${o.k ? ` class="${o.k}"` : ''}${o.st ? ` stroke="${o.st}" stroke-width="${o.sw || 2}"` : ''}${o.d ? ` stroke-dasharray="${o.d}"` : ''}${o.r ? ` rx="${o.r}"` : ''}/>`;
 export const p = (d, c, w, k = '') => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${k ? ` class="${k}"` : ''}/>`;
-export const basisBar = k => `<svg class="bb" viewBox="0 0 140 12" preserveAspectRatio="none" aria-hidden="true">${DEFS}${k === 'up' ? r(0, 0, 140, 12, C.green) : k === 'once' ? r(0, 0, 69, 12, C.green) + r(71, 0, 69, 12, 'url(#hGreen)') : k === 'carry' ? r(0, 0, 140, 12, 'url(#hGreen)') : k === 'free' ? r(0, 0, 140, 12, '#5b6b7d') : r(0, 0, 140, 12, '#d5dae5')}</svg>`;
+/* a solid bar is gain wiped out at death, a hatched one is gain that carries over */
+export const basisBar = k => `<i class="basis ${k}" aria-hidden="true"></i>`;
