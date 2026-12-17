@@ -21,5 +21,7 @@
 <div class="pop" id="pop" role="dialog" aria-label="Change your situation" hidden></div><div class="tip" id="tip" hidden></div>
 <div class="shade" id="shade"></div><aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="More detail" inert></aside>
 <article class="sheet" id="sheet" aria-hidden="true"></article>
+<!-- if one file doesn't arrive, try again, up to three times, rather than stay blank -->
+<script>addEventListener('error',e=>{if(e.target.type!=='module')return;const n=+sessionStorage.again||0;if(n<3){sessionStorage.again=n+1;setTimeout(()=>location.reload(),500)}},true);setTimeout(()=>document.querySelector('.page.on')&&sessionStorage.removeItem('again'),4000)</script>
 <script type="module" src="js/app.js"></script>
 </body></html>
