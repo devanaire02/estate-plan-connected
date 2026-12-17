@@ -7,8 +7,8 @@ export const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 export const mix = (a, b, t) => a + (b - a) * t;
 export const ez = t => t * t * t * (t * (t * 6 - 15) + 10);
 export const rnd = i => { const x = Math.sin(i * 127.1 + 3.7) * 43758.5; return x - Math.floor(x); };
-/* deep, middle and highlight for gold, then for ivory; overall weight; the grey for lines that step back; then deep, middle and highlight for copper */
-const INK = [[.46, .31, .13], [.87, .66, .34], [1, .87, .58], [.66, .63, .56], [.95, .92, .84], [1, 1, .97], .9, [.50, .48, .45], [.42, .19, .07], [.84, .47, .23], [1, .80, .58]];
+/* ink on a light page. Deep, middle and highlight for gold, then for onyx; overall weight; the grey for lines that step back; then deep, middle and highlight for copper */
+const INK = [[.40, .28, .10], [.66, .49, .21], [.80, .62, .32], [.30, .29, .27], [.13, .125, .12], [.36, .34, .31], 1.3, [.66, .63, .57], [.45, .20, .06], [.69, .34, .11], [.80, .46, .20]];
 /* Each line has M points: x, y, reach (how far it swings there) and turn (where it is in its turn). Lines with depth turn in space, so the near half is larger and brighter.
    Two kinds of change only. "draw": the old lines fade, then the new ones draw themselves from start to end. "move": the same lines go straight to their new place. */
 const TILT = .26, NEAR = .16, SWELL = .08, CLOCK = 628.3185; /* the clock wraps here; every spin is a multiple of .01 and every light a whole number of passes, so nothing jumps */
@@ -32,7 +32,7 @@ void main(){ if(vD>0.){ if(uPass==0.?vZ>=0.:vZ<0.) discard; } else if(uPass==0.)
   float s=abs(dot(normalize(vN),uL)), sp=pow(s,9.);
   vec3 g=mix(mix(uC[0],uC[1],.25+.75*s),uC[2],sp*.55), c=mix(mix(uC[3],uC[4],.45+.55*s),uC[5],sp*.35), f=mix(mix(uF[0],uF[1],.45+.55*s),uF[2],sp*.3), k=mix(mix(mix(g,c,clamp(vTone,0.,1.)),uN,clamp(vTone-1.,0.,1.)),f,clamp(vTone-2.,0.,1.));
   float d=vHead-vT, q=(d>0.?exp(-d*15.):exp(d*140.))*step(-1.,vHead)*uFlow; k=mix(k,mix(mix(uC[2],uC[5],clamp(vTone,0.,1.)),uF[2],clamp(vTone-2.,0.,1.)),q*.95);
-  float al=a*clamp(vAl*mix(1.,mix(.5,1.15,smoothstep(-.7,.6,vZ)),vD)*(1.+q*2.6),0.,1.); o=vec4(k*al,al*uKey); }`;
+  float al=a*clamp(vAl*mix(1.,mix(.5,1.15,smoothstep(-.7,.6,vZ)),vD)*(1.+q*2.6),0.,1.); al=min(1.,al*uKey); o=vec4(k*al,al); }`;
 const K = 12; let cv, gl, pr, U = {}, tex = {}, dpr = 1, mode = 'webgl', ctx;
 const A = { p: new Float32Array(N * M * 4), d: new Float32Array(N * K) }, B = { p: new Float32Array(N * M * 4), d: new Float32Array(N * K) };
 let need = true, alive = false, scroll = 0, L = [.42, .9], LT = [.42, .9], cap = 2;

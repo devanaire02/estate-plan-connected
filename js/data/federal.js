@@ -20,7 +20,7 @@ export const fed = () => FEDERAL[FIG.year];
 export const giving = () => GIVING[FIG.year] || GIVING[Math.max(...Object.keys(GIVING).map(Number))];
 export const years = () => Object.keys(FEDERAL).map(Number).sort();
 export const defaultYear = (now = new Date()) => { const y = years(), t = now.getFullYear(); return y.includes(t) ? t : t < y[0] ? y[0] : y.at(-1); };
-export const rateMonth = (now = new Date()) => { const t = now.toISOString().slice(0, 7), m = Object.keys(RATE_MONTHS).sort(), past = m.filter(k => k <= t); return past.at(-1) || m[0]; };
+export const rateMonth = (now = new Date()) => { const t = new Date(now - now.getTimezoneOffset() * 6e4).toISOString().slice(0, 7), m = Object.keys(RATE_MONTHS).sort(), past = m.filter(k => k <= t); return past.at(-1) || m[0]; };
 export const rates = () => { const month = rateMonth(), r = RATE_MONTHS[month]; return { month, hurdle: r.r7520, loanMid: r.mid, loanLong: r.long, source: 'IRS ' + r.ruling }; };
 export const GAINS = { federal: .20, niit: .038 };
 /* How fast the federal exemption is assumed to rise: 2.5% a year, the same as Estate Tax Strategies. The tax code ties it to the

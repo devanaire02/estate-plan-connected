@@ -1,4 +1,4 @@
-/* Weaving the 304 lines into bands, columns and fans. One rule holds on every screen: gold is yours, white is what a tax can reach or the state takes, copper is what the IRS takes. */
+/* Weaving the 304 lines into bands, columns and fans. One rule holds on every screen: gold is yours, onyx is what a tax can reach or the state takes, copper is what the IRS takes. */
 import { N, M, mix, ez, clamp, rnd, pass } from './lines.js';
 export const TONE = { mine: 0, state: 1, quiet: 2, fed: 3 };
 export const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize);

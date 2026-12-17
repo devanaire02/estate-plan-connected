@@ -1,5 +1,14 @@
 # What changed
 
+## December 16, 2026: new look
+
+- Off-white pages in an onyx frame, with gold, black and copper line drawings on every screen. Present is its own mode.
+- Copper is federal tax everywhere, and black (ivory on onyx) is the state's.
+- What a move costs now adds up over the years, with a worksheet for typing your own numbers.
+- The printed summary uses the local date. In the evening it used to print tomorrow's.
+
+No tax figure changed.
+
 ## December 15, 2026: state figures update from the shared file
 
 - State exemptions, brackets, inheritance rates and income tax rates now come from `states.json` in the `figures` repo when it has something newer. No figure changed.
