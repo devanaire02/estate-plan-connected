@@ -7,8 +7,8 @@ export const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 export const mix = (a, b, t) => a + (b - a) * t;
 export const ez = t => t * t * t * (t * (t * 6 - 15) + 10);
 export const rnd = i => { const x = Math.sin(i * 127.1 + 3.7) * 43758.5; return x - Math.floor(x); };
-/* deep, middle and highlight for gold, then for ivory; overall weight; the grey for lines that step back; then deep, middle and highlight for blue */
-const INK = [[.46, .31, .13], [.87, .66, .34], [1, .87, .58], [.66, .63, .56], [.95, .92, .84], [1, 1, .97], .9, [.50, .48, .45], [.20, .36, .66], [.42, .65, .98], [.84, .92, 1]];
+/* deep, middle and highlight for gold, then for ivory; overall weight; the grey for lines that step back; then deep, middle and highlight for copper */
+const INK = [[.46, .31, .13], [.87, .66, .34], [1, .87, .58], [.66, .63, .56], [.95, .92, .84], [1, 1, .97], .9, [.50, .48, .45], [.42, .19, .07], [.84, .47, .23], [1, .80, .58]];
 /* Each line has M points: x, y, reach (how far it swings there) and turn (where it is in its turn). Lines with depth turn in space, so the near half is larger and brighter.
    Two kinds of change only. "draw": the old lines fade, then the new ones draw themselves from start to end. "move": the same lines go straight to their new place. */
 const TILT = .26, NEAR = .16, SWELL = .08, CLOCK = 628.3185; /* the clock wraps here; every spin is a multiple of .01 and every light a whole number of passes, so nothing jumps */

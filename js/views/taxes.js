@@ -1,4 +1,4 @@
-/* Federal and state: the bill by estate size, where the next $1 million goes, and the two rulebooks side by side. The chart is cloth: white threads are the state's share, blue threads the IRS's. */
+/* Federal and state: the bill by estate size, where the next $1 million goes, and the two rulebooks side by side. The chart is cloth: white threads are the state's share, copper threads the IRS's. */
 import { S, name, taxed } from '../household.js'; import { STATES } from '../data/states.js'; import { fed, FIG, FEDERAL, ASSUME, years } from '../data/federal.js'; import { nothing, withBypass, bypassSize, federalStarts } from '../tax/couple.js'; import { hasEstate, hasInherit } from '../tax/state.js'; import { lens } from '../content/lens.js'; import { money, pct } from '../format.js';
 import { M, mix } from '../lines.js'; import { weave, weight, strands, place, rem, TONE } from '../silk.js'; import { foot, num, seg, head } from './bits.js';
 const couple = () => S.who === 'couple', at = E => nothing({ ...S, estate: E }), plan = E => { const h = { ...S, estate: E }; return bypassSize(h) ? withBypass(h).total : null; };

@@ -62,4 +62,4 @@ They are in `ASSUME` and `INFLATION` in `js/data/federal.js`: 6% growth, 12 year
 
 ## Colors
 
-Gold is yours. Ivory is the state's tax, and what a tax can reach. Blue is the federal tax, everywhere the two appear together (`TONE` in `js/silk.js`, `.fed` and `--irs` in `css/site.css`). Grey steps back. Text people read is white (`--soft`), labels and fine print are ivory (`--mute`), and a choice that isn't selected is a shade darker (`--idle`).
+Gold is yours. Ivory is the state's tax, and what a tax can reach. Copper is the federal tax, everywhere the two appear together (`TONE` in `js/silk.js`, `.fed` and `--irs` in `css/site.css`). Grey steps back. Text people read is white (`--soft`), labels and fine print are ivory (`--mute`), and a choice that isn't selected is a shade darker (`--idle`).
