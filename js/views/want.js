@@ -15,7 +15,7 @@ function panel() {
 let el;
 export default {
   cls: () => 'split p-want', how: 'move',
-  render(page) { el = page; page.innerHTML = `<div class="left"><p class="sent">${sentence()}</p>${streamHtml('')}<div class="ask"><h2>What do you want the plan to do?</h2><p class="lead">Pick one or several. The next screen builds the plan around them.</p></div><div class="goals">${GOALS.map(goalRow).join('')}</div>${foot()}</div><aside class="panel" aria-live="polite">${panel()}</aside>`; },
+  render(page) { el = page; page.innerHTML = `<div class="left"><p class="sent">${sentence()}</p>${streamHtml('')}<div class="ask"><p class="kicker">Your goals</p><h2>What do you want the plan to do?</h2><p class="lead">Pick one or several. The next screen builds the plan around them.</p></div><div class="goals">${GOALS.map(goalRow).join('')}</div>${foot()}</div><aside class="panel" aria-live="polite">${panel()}</aside>`; },
   lines: () => streamLines(el),
   click(e, ctx) { if (pickGoal(e)) ctx.save(); }
 };
