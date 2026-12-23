@@ -77,3 +77,30 @@ addEventListener('hashchange', () => { closeDrawer(); const p = read(); S.presen
 $('#seal').innerHTML = [[46, 12], [36, 12], [26, 12]].map(([r, n], q) => { let d = ''; for (let k = 0; k <= 720; k++) { const a = k / 720 * Math.PI * 2, z = r + 5 * Math.cos(n * a + q * Math.PI); d += (k ? 'L' : 'M') + (z * Math.cos(a)).toFixed(1) + ' ' + (z * Math.sin(a)).toFixed(1); } return `<path d="${d}"/>`; }).join('');
 const start = () => { FIG.year = defaultYear(); applyYear(FIG.year); S.present = read(); if (S.present) openAt(S.tab); init($('#gl')); show(true); pull().then(hit => { if (hit && !isOpen() && pop.hidden && !document.activeElement?.matches('input')) show(false, 'move'); }); };
 Promise.race([Promise.all(['300 40px Newsreader', 'italic 300 40px Newsreader', '400 16px Archivo'].map(f => document.fonts.load(f))), new Promise(r => setTimeout(r, 1800))]).then(start, start);
+
+/* ── Big numbers fit their panel ──
+   A big figure that would run past its panel (or the window) is set just small enough to fit; figures that fit keep
+   their full size. Rechecked whenever the page changes, the window is resized, the fonts load or a move settles. */
+const FIT_SEL = '.big';
+function fitBigNumbers() {
+  for (const el of document.querySelectorAll(FIT_SEL)) {
+    el.style.fontSize = '';
+    const r = document.createRange(); r.selectNodeContents(el); const b = r.getBoundingClientRect();
+    if (!b.width || !el.getClientRects().length) continue;
+    let room = innerWidth - b.left - 2;
+    for (let a = el, i = 0; a && a !== document.body && i < 5; a = a.parentElement, i++) {
+      const cs = getComputedStyle(a); if (cs.display.startsWith('inline') || cs.display === 'contents') continue;
+      const ab = a.getBoundingClientRect(); room = Math.min(room, ab.right - parseFloat(cs.paddingRight) - b.left);
+    }
+    if (room > 0 && b.width > room + 0.5) el.style.fontSize = (parseFloat(getComputedStyle(el).fontSize) * room / b.width * 0.98).toFixed(2) + 'px';
+  }
+}
+(() => {
+  let raf = 0; const soon = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(fitBigNumbers); };
+  const start = () => {
+    new MutationObserver(soon).observe(document.body, { childList: true, characterData: true, subtree: true });
+    addEventListener('resize', soon); addEventListener('transitionend', soon, true); addEventListener('animationend', soon, true);
+    if (document.fonts) document.fonts.ready.then(soon); soon();
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
